@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEYOND THE LIGHT — 빛 너머의 감각</title>
+<meta name="description" content="LUMINA ART LAB 몰입형 미디어아트 전시 BEYOND THE LIGHT. 2027.03.01 – 05.31">
+<!-- [수정 가이드] 웹폰트: 다른 폰트를 쓰려면 아래 link와 css/style.css 의 --font 변수를 함께 변경 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ═════ 1. HEADER / NAV ═════
+ [수정 가이드] 메뉴 추가: <li><a href="#id">이름</a></li> 추가 후 같은 id의 <section> 작성 -->
+<header class="nav">
+  <a href="#hero" class="logo">BEYOND THE LIGHT</a>
+  <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false"><span></span><span></span></button>
+  <nav id="menu"><ul>
+    <li><a href="#about">ABOUT</a></li>
+    <li><a href="#experience">EXPERIENCE</a></li>
+    <li><a href="#film">FILM</a></li>
+    <li><a href="#gallery">GALLERY</a></li>
+    <li><a href="#booking" class="btn-sm">예매하기</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<!-- ═════ 2. HERO (티저 기획안 기반) =====
+ [수정 가이드] 문구 롤링은 js/data.js 의 heroCopies, 배경 이미지는 data-bg 속성 교체 -->
+<section id="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <p class="eyebrow">LUMINA ART LAB PRESENTS</p>
+    <h1>BEYOND<br>THE LIGHT</h1>
+    <p class="rolling" id="rolling" aria-live="polite"></p>
+    <p class="sub">빛 너머의 감각 · 2027.03.01 — 05.31</p>
+    <div class="cta">
+      <a href="#booking" class="btn">사전 예매 20% 할인</a>
+      <a href="#film" class="btn ghost">▶ 영상 보기</a>
+    </div>
+    <p class="dday" id="dday"></p>
+  </div>
+  <a href="#about" class="scroll-hint" aria-label="아래로">SCROLL</a>
+</section>
+
+<!-- ═════ 3. ABOUT ═════ -->
+<section id="about" class="about-section reveal">
+  <div class="about-inner">
+    <div class="about-main">
+      <p class="about-kicker">ABOUT THE EXHIBITION</p>
+      <h2>빛은 단순히 공간을 밝히는 것을 넘어,<br>새로운 감각의 세계를 연다</h2>
+      <p class="about-copy">자연을 깨우고, 시간을 기억하며, 감정을 표현하는 빛.<br>BEYOND THE LIGHT는 세 개의 몰입형 공간에서<br>빛 너머의 세계를 선보입니다.</p>
+      <a class="about-link" href="#experience">EXPLORE THE EXHIBITION <span>↗</span></a>
+    </div>
+    <div class="about-visual portal-visual" aria-label="푸른빛과 보랏빛이 흐르는 원형 빛의 포털">
+      <span class="visual-index">LIGHT / 01</span>
+      <div class="portal-scene">
+        <div class="portal-aura"></div>
+        <div class="portal-ring portal-ring-back"></div>
+        <div class="portal-opening">
+          <span class="portal-depth"></span>
+          <span class="portal-core-glow"></span>
+          <span class="portal-wordmark">BEYOND<br>THE LIGHT</span>
+          <span class="portal-subtitle">AN IMMERSIVE JOURNEY</span>
+        </div>
+        <div class="portal-ring portal-ring-front"></div>
+        <i class="portal-particle particle-one"></i>
+        <i class="portal-particle particle-two"></i>
+        <i class="portal-particle particle-three"></i>
+        <i class="portal-particle particle-four"></i>
+        <i class="portal-particle particle-five"></i>
+      </div>
+      <span class="visual-caption">STEP INTO THE LIGHT</span>
+    </div>
+  </div>
+  <ul class="about-stats stats">
+    <li class="stat-violet"><b data-count="3">0</b><span>EXHIBITION<br> ZONES</span></li>
+    <li class="stat-blue"><b data-count="91">0</b><span>DAYS OF<br> EXHIBITION</span></li>
+    <li class="stat-pink"><b data-count="20" data-suffix="%">0</b><span>EARLY BIRD<br> DISCOUNT</span></li>
+  </ul>
+</section>
+
+<!-- ═════ 4. EXPERIENCE (3 ZONE) =====
+ [수정 가이드] ZONE 내용은 js/data.js 의 zones 배열에서 수정. 카드 이미지는 아래 <img> src 교체 -->
+<section id="experience" class="wrap reveal">
+  <div class="experience-heading">
+    <h2 class="sec-title"><small>EXPERIENCE</small>세 개의 공간, 하나의 빛</h2>
+    <p class="experience-intro">빛의 움직임을 따라 세 가지 감각의 공간을 경험해 보세요.</p>
+  </div>
+
+  <div class="zone-tabs" id="zoneTabs" role="tablist" aria-label="전시 공간 선택"></div>
+
+  <div class="zone-panel">
+    <div class="zone-info" id="zoneInfo">
+      <p class="zone-kicker" id="zoneKicker">SPACE 01 / NATURE</p>
+      <h3 id="zoneName"></h3>
+      <p id="zoneDesc"></p>
+      <div class="zone-meta">
+        <span class="zone-index" id="zoneIndex">01</span>
+        <span class="zone-meta-line"></span>
+        <span class="zone-meta-label">INTERACTIVE LIGHT EXPERIENCE</span>
+      </div>
+      <p class="hint"><span class="hint-dot"></span>화면 위에 마우스를 움직여 빛의 흔적을 남겨보세요</p>
+    </div>
+
+    <div class="zone-stage" id="zoneStage" data-zone="01" aria-label="마우스 움직임에 반응하는 인터랙티브 빛 화면">
+      <img id="zoneImg" class="swap" alt="ZONE 대표 이미지" src="">
+      <canvas id="zoneCanvas"></canvas>
+      <div class="zone-art" aria-hidden="true">
+        <div class="zone-art-halo"></div>
+        <div class="zone-art-ring zone-art-ring-a"></div>
+        <div class="zone-art-ring zone-art-ring-b"></div>
+        <div class="zone-art-fragments"></div>
+        <div class="zone-art-core"></div>
+        <div class="zone-art-caption" id="zoneArtCaption">NATURE OF LIGHT</div>
+      </div>
+      <div class="zone-stage-corner">MOVE TO EXPLORE <span>↗</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════ 5. FILM (3종 광고 영상 스토리보드 플레이어) =====
+ [수정 가이드] 실제 mp4가 생기면 js/data.js 해당 film 의 video 값에 경로 입력 → 자동으로 <video> 재생 -->
+<section id="film" class="wrap reveal">
+  <h2 class="sec-title"><small>FILM</small>빛을 따라가는 세 편의 영상</h2>
+  <div class="film-tabs" id="filmTabs" role="tablist"></div>
+  <div class="film-grid">
+    <div class="player" id="player">
+      <div class="stage" id="stage">
+        <img id="stageImg" class="swap" alt="" src="">
+        <canvas id="stageCanvas"></canvas>
+        <video id="realVideo" playsinline controls hidden></video><!-- 실제 영상 교체용 -->
+        <div class="caption" id="caption"></div>
+        <div class="endcard" id="endcard"><b>BEYOND THE LIGHT</b><span>빛 너머의 감각</span><em>2027.03.01 — 05.31</em></div>
+      </div>
+      <div class="controls">
+        <button id="playBtn" aria-label="재생/일시정지">▶</button>
+        <div class="bar" id="bar"><i id="barFill"></i></div>
+        <span id="time">0:00</span>
+        <button id="fsBtn" aria-label="전체화면">⛶</button>
+      </div>
+    </div>
+    <aside class="film-info">
+      <div class="film-intro">
+        <p class="film-eyebrow" id="filmEyebrow">TEASER FILM · 15 SEC</p>
+        <h3 id="filmTitle"></h3>
+        <p class="film-description" id="filmDescription"></p>
+      </div>
+      <div class="scene-breakdown">
+        <div class="scene-heading">
+          <h4>SCENE BREAKDOWN</h4>
+          <span id="sceneCount">03 SCENES</span>
+        </div>
+        <ol id="sceneCards" class="scene-cards"></ol>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ═════ 6. GALLERY (클릭 시 라이트박스) =====
+ [수정 가이드] 이미지 추가: <figure> 한 블록 복사. src=이미지주소, data-cap=설명 -->
+<section id="gallery" class="wrap reveal">
+  <h2 class="sec-title"><small>GALLERY</small>영상 속 공간을 미리 만나보세요</h2>
+  <div class="gallery">
+    <figure><img class="swap" loading="lazy" alt="첫 번째 첨부 영상에서 추출한 푸른 빛의 공간" data-cap="VIDEO 01 · 푸른 빛의 공간" src="assets/images/gallery/video-scene-1.jpg"></figure>
+    <figure><img class="swap" loading="lazy" alt="두 번째 첨부 이미지의 다채로운 몰입형 빛 전시 공간" data-cap="LIGHT SPACE · 감각의 확장" src="assets/images/gallery/video-scene-2.jpg"></figure>
+    <figure><img class="swap" loading="lazy" alt="세 번째 영상에서 캡처한 자막 없는 보랏빛 몰입형 빛의 공간" data-cap="EXPERIENCE · 빛의 공간" src="assets/images/gallery/video-scene-3.jpg"></figure>
+    <figure><img class="swap" loading="lazy" alt="보랏빛 빛의 터널" data-cap="ZONE 02 · 빛의 깊이" src="assets/images/gallery/new-visual-1.jpg"></figure>
+    <figure><img class="swap" loading="lazy" alt="투명한 빛과 색의 공간" data-cap="ZONE 03 · 색으로 피어나는 감각" src="assets/images/gallery/new-visual-2.jpg"></figure>
+    <figure><img class="swap" loading="lazy" alt="푸른 보랏빛 입자들이 물결처럼 흐르는 빛의 공간" data-cap="LIGHT FLOW · 빛의 파동" src="assets/images/gallery/new-visual-3.jpg"></figure>
+  </div>
+</section>
+
+<!-- ═════ 7. BOOKING (관람 안내 + 예매) =====
+ [수정 가이드] 가격·일정은 js/data.js 의 exhibition 객체에서 수정 (아래 안내문은 직접 수정) -->
+<section id="booking" class="wrap reveal">
+  <h2 class="sec-title"><small>TICKET</small>사전 예매 20% 할인</h2>
+  <div class="book-grid">
+    <ul class="info">
+      <li><span>기간</span>2027.03.01 — 05.31</li>
+      <li><span>시간</span>10:00 – 19:00 (입장 마감 18:00)</li>
+      <li><span>휴관</span>매주 월요일</li>
+      <li><span>입장료</span><s>일반 20,000원</s> → <b>사전 예매 16,000원</b></li>
+      <li><span>주최</span>LUMINA ART LAB</li>
+    </ul>
+    <form id="bookForm" novalidate>
+      <label>관람일<input type="date" id="bDate" required></label>
+      <label>이름<input type="text" id="bName" required autocomplete="name"></label>
+      <label>연락처<input type="tel" id="bTel" placeholder="010-0000-0000" required autocomplete="tel"></label>
+      <label>인원 <div class="qty"><button type="button" data-q="-1">−</button><output id="bQty">2</output><button type="button" data-q="1">＋</button></div></label>
+      <p class="total">결제 예정 금액 <b id="bTotal"></b> <em id="bSave"></em></p>
+      <p class="err" id="bErr" role="alert"></p>
+      <button class="btn" type="submit">예매하기</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="tags" id="tags"></p>
+  <div class="cta"><button class="btn ghost" id="copyTags">해시태그 복사</button><button class="btn ghost" id="shareBtn">공유하기</button></div>
+  <p class="copy">© 2027 LUMINA ART LAB · BEYOND THE LIGHT</p>
+</footer>
+
+<!-- 라이트박스 / 토스트 -->
+<div class="lightbox" id="lightbox" hidden><button id="lbClose" aria-label="닫기">✕</button><button id="lbPrev" aria-label="이전">‹</button><img alt=""><p></p><button id="lbNext" aria-label="다음">›</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
